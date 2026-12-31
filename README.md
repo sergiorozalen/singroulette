@@ -7,3 +7,5 @@ Static site: no build step, server or cookies. The videos belong to their channe
 - **Try it:** open `index.html`.
 - **Edit the songs:** `songs.js`.
 - **Publish:** every push to `main` goes live through GitHub Pages.
+
+The “More games” list is edited in `juegos.js` in [de-que-libro-es](https://github.com/sergiorozalen/de-que-libro-es).
