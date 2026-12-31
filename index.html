@@ -6,78 +6,78 @@
 <meta property="og:title" content="SingRoulette">
 <meta property="og:description" content="Pull the lever. Sing whatever comes up.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffc91f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8175d'/%3E%3Crect x='4' y='7' width='24' height='18' rx='3' fill='%23fff'/%3E%3Cpath d='M12 20v-9l8-2v9' fill='none' stroke='%2323103f' stroke-width='2.4'/%3E%3Cellipse cx='10' cy='20' rx='3.2' ry='2.4' fill='%2323103f'/%3E%3Cellipse cx='18' cy='18' rx='3.2' ry='2.4' fill='%2323103f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f3f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 78 78'%3E%3Crect x='-6' y='-6' width='78' height='78' rx='14' fill='%23f3f5f1'/%3E%3Cpath d='M44 4A16 16 0 1 1 44 36 16 16 0 1 1 44 4ZM29 27 37 35 13 58Q9 61 6 58 3 55 6 51Z' fill='%23ff4f7b' fill-rule='evenodd' transform='translate(4 4)'/%3E%3Cpath d='M44 4A16 16 0 1 1 44 36 16 16 0 1 1 44 4ZM29 27 37 35 13 58Q9 61 6 58 3 55 6 51ZM32 12 52 32M44 4 60 20M29 20 44 35' fill='none' stroke='%231f49d8' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ink.css">
 <style>
-@font-face{font-family:Chango;src:url(fonts/chango.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light;--ink:#23103f;--bg:#ffc91f;--hot:#e8175d}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-h1,h2{font-family:Chango,"Arial Black",sans-serif;font-weight:400;margin:0;line-height:1.05}
-h1{font-size:clamp(27px,8.2vw,44px);padding:14px 18px 10px}
-#stage{--h:78px;padding:16px 54px 4px 18px;flex:none}
-#box{position:relative;background:var(--hot);border-radius:30px 30px 18px 18px;padding:12px 12px 16px;box-shadow:inset 0 -9px #a80c40}
-#box h1{color:#fff;text-align:center;font-size:clamp(25px,7.4vw,46px);padding:2px 0 11px}
-#win{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:5px;height:calc(var(--h)*2.5);background:var(--ink);padding:5px;border-radius:14px;overflow:hidden}
-.reel{background:#fff;border-radius:7px;overflow:hidden;position:relative}
+body{font-size:17px;line-height:1.45}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip}
+#stage{--h:78px;position:relative;padding:16px 54px 12px 18px;flex:none}
+#stage>svg{position:absolute;overflow:visible;pointer-events:none}
+#b1{width:230px;left:-60px;top:-60px}#b2{width:150px;right:-30px;bottom:-40px}
+#box{position:relative;background:var(--pink) radial-gradient(circle,var(--blue) 0 2px,#0000 2.4px) 0 0/8px 8px;border-radius:26px 26px 6px 6px;padding:12px 12px 16px;box-shadow:6px 6px 0 var(--blue)}
+#box::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--pink) 52%,#ff4f7b00)}
+#box>*{position:relative}
+#box h1{color:#fff;text-align:center;font-size:clamp(25px,7.6vw,46px);padding:2px 0 11px;text-shadow:3px 3px 0 var(--blue)}
+#box h1::after{content:none}
+#win{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:5px;height:calc(var(--h)*2.5);background:var(--ink);padding:5px;border-radius:6px;overflow:hidden}
+.reel{background:var(--paper);border-radius:3px;overflow:hidden;position:relative}
 .strip{position:absolute;left:0;right:0;top:calc(var(--h)*.75 - 5px);will-change:transform}
-.strip>*{height:var(--h);display:grid;place-items:center;padding:0 7px;text-align:center;font-weight:800;font-size:18px;line-height:1.12;overflow:hidden}
-.strip b{overflow-wrap:break-word}
-.strip svg{width:40px;height:40px}
-#win::before{content:"";position:absolute;inset:5px;z-index:1;background:linear-gradient(#23103f99,#23103f00 32%,#23103f00 68%,#23103f99);pointer-events:none}
-#win::after{content:"";position:absolute;z-index:2;left:0;right:0;top:calc(var(--h)*.75);height:var(--h);border-block:4px solid var(--bg);pointer-events:none}
-#lever{position:absolute;right:-44px;top:36%;width:44px;height:150px;min-height:0;padding:0;border:0;border-radius:12px;background:none}
+.strip>*{height:var(--h);display:grid;place-items:center;padding:0 7px;text-align:center;font-size:17px;line-height:1.14;overflow:hidden}
+.strip b{overflow-wrap:break-word;font:400 1em/1.14 var(--slab);color:var(--ink)}
+.strip svg{width:44px;height:44px}
+#win::before{content:"";position:absolute;inset:5px;z-index:1;background:linear-gradient(#1a1f4d99,#1a1f4d00 32%,#1a1f4d00 68%,#1a1f4d99);pointer-events:none}
+#win::after{content:"";position:absolute;z-index:2;left:0;right:0;top:calc(var(--h)*.75);height:var(--h);border-block:5px solid var(--pink);pointer-events:none}
+#box #lever{position:absolute;right:-46px;top:36%;width:44px;height:150px;min-height:0;padding:0;border:0;background:none}
 #lever svg{display:block;width:44px;height:150px;overflow:visible}
 #arm{transition:transform .28s ease-in;transform-origin:14px 104px;transform-box:view-box}
 .down #arm{transform:scaleY(-.45)}
-#panel{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 18px 20px;max-width:620px;width:100%}
+#panel{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 23px 22px 18px;max-width:620px;width:100%;position:relative}
 fieldset{border:0;margin:0;padding:0}
 legend{padding:0 0 5px;font-weight:700}
 .row{display:flex;gap:6px}
 .row label{flex:1 1 auto;position:relative}
 .row input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.row span{display:grid;place-items:center;min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:12px;font-weight:700;font-size:16px;line-height:1.15;text-align:center}
-.row input:checked+span{background:var(--ink);color:#fff}
-.row input:focus-visible+span,button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid #fff;outline-offset:2px}
-#say{margin:6px 0 0;font-size:16px}
-button,.go{display:grid;place-items:center;width:100%;font:700 19px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:none;border:3px solid var(--ink);border-radius:16px;min-height:54px;padding:8px 16px;cursor:pointer;text-decoration:none;text-align:center}
-#spin,.go{background:var(--hot);border-color:var(--hot);color:#fff;font:400 23px/1.1 Chango,"Arial Black",sans-serif;min-height:64px}
-button:disabled{opacity:.55;cursor:default}
+.row span{display:grid;place-items:center;min-height:44px;padding:4px 8px;border:2px solid var(--blue);border-radius:3px;font-weight:700;font-size:16px;line-height:1.15;text-align:center;background:var(--paper)}
+.row input:checked+span{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--pink)}
+.row input:focus-visible+span{outline:4px solid var(--pink);outline-offset:3px}
+#say{margin:10px 0 0;font:400 25px/1 var(--hand);color:var(--blue)}
+button,.go{display:grid;place-items:center;width:100%;min-height:54px;padding:8px 16px;text-decoration:none;text-align:center}
+#spin,.go{background:var(--blue);border:3px solid var(--blue);border-radius:3px;color:#fff;font:400 23px/1.1 var(--slab);min-height:64px;box-shadow:5px 5px 0 var(--pink)}
+#spin:active,.go:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--pink)}
 #set{display:grid;gap:12px}
 #set #spin{margin-top:4px}
-#res h2{font-size:clamp(30px,9vw,52px);overflow-wrap:break-word;text-wrap:balance}
+#res h2{font-size:clamp(32px,9.4vw,54px);overflow-wrap:break-word}
 #res h2:focus{outline:0}
-#res{display:grid;gap:12px}
+#res{display:grid;gap:14px}
 #res p{margin:0}
-#who{font-size:22px;font-weight:700}
+#who{font:400 34px/1 var(--hand);color:var(--blue)}
 [hidden]{display:none!important}
-details{background:var(--ink);color:#fff;padding:0 18px}
+details{background:var(--blue-tint);padding:0 18px}
 summary{min-height:58px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;list-style:none;max-width:1100px;margin:auto}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"+";font-size:26px;width:18px}
+summary::before{content:"+";font:400 26px/1 var(--slab);color:var(--blue);width:18px}
 details[open] summary::before{content:"\2212"}
 ul{list-style:none;margin:0 auto;padding:0 0 28px;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:28px}
-li a{display:block;color:#fff;text-decoration:none;padding:9px 0;border-bottom:1px solid #ffffff33;min-height:44px}
+li a{display:block;font-weight:500;text-decoration:none;padding:9px 0;border-bottom:2px solid #1f49d84d;min-height:44px}
 li a b{display:block}
-#juegos{background:var(--ink);color:#fff;padding:0 max(18px,calc(50% - 550px))}
-li a:hover b{text-decoration:underline}
+#juegos{padding:0 max(18px,calc(50% - 550px))}
+li a:hover b{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px}
 @media(min-width:860px){
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:center;gap:5vw;padding:24px 5vw}
 #stage{--h:clamp(96px,17vh,140px);padding:0 60px 0 0}
+#b1{width:360px;left:-110px;top:-110px}#b2{width:240px}
 #box{padding:18px 20px 26px}
 #win{grid-template-columns:clamp(80px,9vw,130px) minmax(0,1fr) clamp(80px,9vw,130px);gap:8px}
-.strip>*{font-size:clamp(24px,2.5vw,36px)}
-.strip svg{width:64px;height:64px}
+.strip>*{font-size:clamp(23px,2.4vw,34px)}
+.strip svg{width:68px;height:68px}
 #panel{padding:0}
 }
 @media(prefers-reduced-motion:reduce){#arm{transition:none}}
 </style></head><body><main>
 <div id="stage"><div id="box"><h1>SingRoulette</h1>
 <div id="win" aria-hidden="true"><div class="reel"><div class="strip" id="r0"></div></div><div class="reel"><div class="strip" id="r1"></div></div><div class="reel"><div class="strip" id="r2"></div></div></div>
-<button id="lever" type="button" aria-label="Pull the lever"><svg viewBox="0 0 44 150"><rect x="0" y="84" width="20" height="44" rx="6" fill="#23103f"/><g id="arm"><path d="M14 104V24" stroke="#23103f" stroke-width="9" stroke-linecap="round"/><circle cx="14" cy="20" r="17" fill="#e8175d"/><circle cx="9" cy="14" r="5" fill="#ff9dbd"/></g></svg></button>
+<button id="lever" type="button" aria-label="Pull the lever"><svg viewBox="0 0 44 150"><rect x="0" y="84" width="20" height="44" rx="6" fill="#1a1f4d"/><g id="arm"><path d="M14 104V24" stroke="#1a1f4d" stroke-width="9" stroke-linecap="round"/><circle cx="17" cy="23" r="16" fill="#ff4f7b"/><circle cx="14" cy="20" r="16" fill="none" stroke="#1f49d8" stroke-width="4"/></g></svg></button>
 </div></div>
 <section id="panel">
 <form id="set">
@@ -97,6 +97,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-item
 <div id="juegos"></div>
 <script async src="https://libros.irreflexiones.com/juegos.js" onerror="document.getElementById('juegos').style.display='none'"></script>
 <script src="songs.js"></script>
+<script src="ink.js"></script>
 <script>{
 const $=i=>document.getElementById(i),KEY='singroulette-1';
 let grp;const all=[];
@@ -113,8 +114,10 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let busy=false,rows=[],syms=[0,1];
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 const pick=a=>a[Math.random()*a.length|0];
+// Two blots behind the machine
+for(const[i,c]of[["b1",INK.PINK],["b2",INK.BLUE]])$("stage").insertAdjacentHTML("afterbegin",`<svg id="${i}" viewBox="-90 -80 180 160" aria-hidden="true"><g filter="url(#rough)">${INK.blot(c)}</g></svg>`);
 // The reel symbols: microphone, note, star, record, headphones, heart
-const ICON=['<path d="M17 19L6 34" stroke="#23103f" stroke-width="7" stroke-linecap="round"/><circle cx="25" cy="13" r="11" fill="#e8175d"/><path d="M17 6l16 14M16 13l14 11M24 3l11 10" stroke="#fff" stroke-width="1.6"/>','<path d="M13 31V8l20-5v23" fill="none" stroke="#23103f" stroke-width="5"/><ellipse cx="9" cy="31" rx="7" ry="5.5" fill="#23103f"/><ellipse cx="29" cy="26" rx="7" ry="5.5" fill="#23103f"/>','<path d="M20 2l5.500 12 13 1.500-9.700 8.800L31.500 37 20 30.500 8.500 37l2.700-12.700L1.500 15.500l13-1.500z" fill="#ffb800"/>','<circle cx="20" cy="20" r="18" fill="#23103f"/><circle cx="20" cy="20" r="12.500" fill="none" stroke="#6b5790" stroke-width="1.500"/><circle cx="20" cy="20" r="7" fill="#e8175d"/><circle cx="20" cy="20" r="2" fill="#fff"/>','<path d="M6 25v-5a14 14 0 0 1 28 0v5" fill="none" stroke="#23103f" stroke-width="4.500"/><rect x="2" y="21" width="10" height="15" rx="4" fill="#e8175d"/><rect x="28" y="21" width="10" height="15" rx="4" fill="#e8175d"/>','<path d="M20 36C-8 18 7-3 20 9c13-12 28 9 0 27z" fill="#e8175d"/>'].map(s=>`<div><svg viewBox="0 0 40 40">${s}</svg></div>`);
+const ICON=['<path d="M44 4A16 16 0 1 1 44 36 16 16 0 1 1 44 4ZM29 27 37 35 13 58Q9 61 6 58 3 55 6 51Z" fill="#ff4f7b" fill-rule="evenodd" transform="translate(3 3)"/><path d="M44 4A16 16 0 1 1 44 36 16 16 0 1 1 44 4ZM29 27 37 35 13 58Q9 61 6 58 3 55 6 51ZM32 12 52 32M44 4 60 20M29 20 44 35" fill="none" stroke="#1f49d8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>','<path d="M24 46A9 7 0 1 1 6 46 9 7 0 1 1 24 46ZM56 38A9 7 0 1 1 38 38 9 7 0 1 1 56 38ZM18 14 56 6V18L24 25Z" fill="#ff4f7b" fill-rule="evenodd" transform="translate(3 3)"/><path d="M24 46A9 7 0 1 1 6 46 9 7 0 1 1 24 46ZM56 38A9 7 0 1 1 38 38 9 7 0 1 1 56 38ZM18 14 56 6V18L24 25ZM24 46V13M56 38V6" fill="none" stroke="#1f49d8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>','<path d="M32 5 40 23 60 25 45 39 49 59 32 49 15 59 19 39 4 25 24 23Z" fill="#ff4f7b" fill-rule="evenodd" transform="translate(3 3)"/><path d="M32 5 40 23 60 25 45 39 49 59 32 49 15 59 19 39 4 25 24 23Z" fill="none" stroke="#1f49d8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>','<path d="M32 5A27 27 0 1 1 32 59 27 27 0 1 1 32 5ZM32 24A8 8 0 1 0 32 40 8 8 0 1 0 32 24Z" fill="#ff4f7b" fill-rule="evenodd" transform="translate(3 3)"/><path d="M32 5A27 27 0 1 1 32 59 27 27 0 1 1 32 5ZM32 24A8 8 0 1 0 32 40 8 8 0 1 0 32 24ZM16 32A16 16 0 0 1 32 16M48 32A16 16 0 0 1 32 48" fill="none" stroke="#1f49d8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>','<path d="M4 36H14Q18 36 18 40V54Q18 58 14 58H10Q4 58 4 50ZM60 36H50Q46 36 46 40V54Q46 58 50 58H54Q60 58 60 50Z" fill="#ff4f7b" fill-rule="evenodd" transform="translate(3 3)"/><path d="M4 36H14Q18 36 18 40V54Q18 58 14 58H10Q4 58 4 50ZM60 36H50Q46 36 46 40V54Q46 58 50 58H54Q60 58 60 50ZM7 36V32A25 25 0 0 1 57 32V36" fill="none" stroke="#1f49d8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>','<path d="M32 56Q4 38 6 20 10 6 22 8 30 10 32 18 34 10 42 8 54 6 58 20 60 38 32 56Z" fill="#ff4f7b" fill-rule="evenodd" transform="translate(3 3)"/><path d="M32 56Q4 38 6 20 10 6 22 8 30 10 32 18 34 10 42 8 54 6 58 20 60 38 32 56ZM16 22Q17 16 22 16" fill="none" stroke="#1f49d8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'].map(s=>`<div><svg viewBox="-4 -4 74 74">${s}</svg></div>`);
 const cell=s=>`<div><b>${esc(s.title)}</b></div>`;
 // A strip starts one row above the line. Its last-but-one row is the one that lands on it.
 function rest(){for(const[i,k]of[[0,0],[2,1]])$('r'+i).innerHTML=[5,0,1].map(d=>ICON[(syms[k]+d)%6]).join('');$('r1').innerHTML=rows.map(cell).join('');for(const i of[0,1,2])$('r'+i).style.transform='translateY(calc(var(--h)*-1))'}
