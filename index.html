@@ -52,6 +52,7 @@ button,.go{display:grid;place-items:center;width:100%;min-height:54px;padding:8p
 #res{display:grid;gap:14px}
 #res p{margin:0}
 #who{font:400 34px/1 var(--hand);color:var(--blue)}
+button.app{border:0;background:none;box-shadow:none;min-height:44px;padding:4px;font-size:16px;font-weight:500;text-decoration:underline;color:var(--blue)}
 [hidden]{display:none!important}
 details{background:var(--blue-tint);padding:0 18px}
 summary{min-height:58px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;list-style:none;max-width:1100px;margin:auto}
@@ -89,11 +90,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-item
 <div id="res" hidden>
 <h2 tabindex="-1" id="song"></h2><p id="who"></p>
 <a class="go" id="yt" target="_blank" rel="noopener">Sing it on YouTube</a>
+<button class="app" hidden></button>
 <button id="again">Spin again</button><button id="change">Change singer or mood</button>
 </div>
 </section>
 </main>
-<details><summary id="sum"></summary><ul id="list"></ul></details>
+<details><summary id="sum"></summary><button class="app" hidden></button><ul id="list"></ul></details>
 <div id="juegos"></div>
 <script async src="https://libros.irreflexiones.com/juegos.js" onerror="document.getElementById('juegos').style.display='none'"></script>
 <script src="songs.js"></script>
@@ -105,9 +107,14 @@ for(const l of SONGS.trim().split('\n')){if(l.startsWith('#')){grp=l.slice(1).sp
 const OPT={voice:[['f','A woman'],['m','A man'],['g','A group'],['','Anyone']],lang:[['en','English'],['es','Spanish'],['','Either']],mood:[['1','Still sober'],['2','Tipsy'],['3','Drunk'],['','Any']]};
 const SAY={1:'Gentle ones you can sing properly.',2:'Songs that get people dancing.',3:'Big choruses. Shouting counts.','':'Anything could come up.'};
 let S={voice:'',lang:'en',mood:'',used:[]};
-try{const o=JSON.parse(localStorage[KEY]);for(const k in OPT)if(OPT[k].some(x=>x[0]===o[k]))S[k]=o[k];if(Array.isArray(o.used))S.used=o.used}catch(e){}
+try{const o=JSON.parse(localStorage[KEY]);for(const k in OPT)if(OPT[k].some(x=>x[0]===o[k]))S[k]=o[k];if(Array.isArray(o.used))S.used=o.used;S.web=!!o.web}catch(e){}
 const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch(e){}};
-const url=s=>'https://www.youtube.com/watch?v='+s.id;
+const web=s=>'https://www.youtube.com/watch?v='+s.id;
+// On phones the links open the YouTube app. Android goes to the browser by itself when the app is missing. An iPhone can't, so it gets a switch.
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,DROID=/Android/.test(navigator.userAgent);
+const url=s=>IOS&&!S.web?'youtube://www.youtube.com/watch?v='+s.id:DROID?`intent://www.youtube.com/watch?v=${s.id}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(web(s))};end`:web(s);
+const aim=(a,s)=>{a.href=url(s);if(a.href.startsWith('https:'))a.target='_blank';else a.removeAttribute('target')};
+let now=null;
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pool=()=>all.filter(s=>['voice','lang','mood'].every(k=>!S[k]||s[k]===S[k]));
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -122,7 +129,7 @@ const cell=s=>`<div><b>${esc(s.title)}</b></div>`;
 // A strip starts one row above the line. Its last-but-one row is the one that lands on it.
 function rest(){for(const[i,k]of[[0,0],[2,1]])$('r'+i).innerHTML=[5,0,1].map(d=>ICON[(syms[k]+d)%6]).join('');$('r1').innerHTML=rows.map(cell).join('');for(const i of[0,1,2])$('r'+i).style.transform='translateY(calc(var(--h)*-1))'}
 function load(){const p=pool();rows=[pick(p),pick(p),pick(p)];for(let i=0;i<20&&new Set(rows).size<3;i++)rows=[pick(p),pick(p),pick(p)];rest()}
-function lists(){const p=pool().sort((a,b)=>a.title.replace(/^\W+/,'').localeCompare(b.title.replace(/^\W+/,'')));$('sum').textContent=`Pick one yourself (${p.length} songs)`;$('list').innerHTML=p.map(s=>`<li><a href="${url(s)}" target="_blank" rel="noopener"><b>${esc(s.title)}</b>${esc(s.artist)}</a></li>`).join('')}
+function lists(){const p=pool().sort((a,b)=>a.title.replace(/^\W+/,'').localeCompare(b.title.replace(/^\W+/,'')));$('sum').textContent=`Pick one yourself (${p.length} songs)`;$('list').innerHTML=p.map(s=>`<li><a data-id="${s.id}" rel="noopener"><b>${esc(s.title)}</b>${esc(s.artist)}</a></li>`).join('');for(const a of $('list').querySelectorAll('a'))aim(a,{id:a.dataset.id})}
 function view(res){$('res').hidden=!res;$('set').hidden=res}
 function spin(){
  if(busy)return;busy=true;view(false);
@@ -138,7 +145,7 @@ function spin(){
  const a=icons(syms[0],20),b=icons(syms[1],28);syms=[sym,sym];
  const an=[run('r0',a.map(i=>ICON[i]).join(''),a.length,2300),run('r2',b.map(i=>ICON[i]).join(''),b.length,3100),run('r1',strip.map(cell).join(''),strip.length,4400)];
  const done=()=>{if(!busy||!t)return;clearTimeout(t);t=0;rest();an.forEach(x=>x.cancel());S.used.push(s.id);save();
-  setTimeout(()=>{busy=false;lock(false);$('song').textContent=s.title;$('who').textContent=s.artist;$('yt').href=url(s);view(true);$('song').focus({preventScroll:true})},calm.matches?0:450)};
+  setTimeout(()=>{busy=false;lock(false);$('song').textContent=s.title;$('who').textContent=s.artist;now=s;aim($('yt'),s);view(true);$('song').focus({preventScroll:true})},calm.matches?0:450)};
  let t=setTimeout(done,5000);an[2].onfinish=done}
 for(const k in OPT)$(k).innerHTML=OPT[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v||'any'}" value="${v}"${S[k]===v?' checked':''}><span>${t}</span></label>`).join('');
 const fresh=()=>{$('say').textContent=SAY[S.mood];load();lists()};
@@ -146,5 +153,7 @@ $('set').addEventListener('change',e=>{S[e.target.name]=e.target.value;save();fr
 $('set').addEventListener('submit',e=>{e.preventDefault();spin()});
 $('again').addEventListener('click',spin);$('lever').addEventListener('click',spin);
 $('change').addEventListener('click',()=>view(false));
-fresh();
+if(IOS)for(const b of document.querySelectorAll('.app')){b.hidden=false;b.addEventListener('click',()=>{S.web=!S.web;save();label();lists();if(now)aim($('yt'),now)})}
+function label(){for(const b of document.querySelectorAll('.app'))b.textContent=S.web?'Open songs in the YouTube app':'No YouTube app? Use the browser'}
+label();fresh();
 }</script></body></html>
