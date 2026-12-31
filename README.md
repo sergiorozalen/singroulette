@@ -1,0 +1,9 @@
+# SingRoulette
+
+Karaoke roulette. Say who is singing, in which language and how the night is going, then pull the lever. The song that comes up opens as a karaoke video on YouTube.
+
+Static site: no build step, server or cookies. The videos belong to their channels; this page only links to them.
+
+- **Try it:** open `index.html`.
+- **Edit the songs:** `songs.js`.
+- **Publish:** every push to `main` goes live through GitHub Pages.
