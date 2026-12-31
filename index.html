@@ -124,12 +124,12 @@ function spin(){
  if(!ok.length){const ids=p.map(s=>s.id);S.used=S.used.filter(i=>!ids.includes(i));ok=p}
  const s=pick(ok),sym=Math.random()*6|0,lock=on=>{for(const e of document.querySelectorAll('#set input,#spin,#lever'))e.disabled=on;$('spin').textContent=on?'Spinning…':'Spin'};
  lock(true);$('box').classList.add('down');setTimeout(()=>$('box').classList.remove('down'),420);
- const roll=[];while(roll.length<48)roll.push(...mix([...p]));
- const others=p.filter(x=>x!==s),strip=[...rows,...roll.slice(0,48),pick(others),s,pick(others)];rows=strip.slice(-3);
- const h=parseFloat(getComputedStyle($('stage')).getPropertyValue('--h'))&&$('r1').firstElementChild.offsetHeight;
- const run=(id,html,n,ms)=>{const e=$(id);e.innerHTML=html;return e.animate([{transform:`translateY(${-h}px)`},{transform:`translateY(${-(n-2)*h-h*.12}px)`,offset:.94},{transform:`translateY(${-(n-2)*h}px)`}],{duration:calm.matches?1:ms,easing:'cubic-bezier(.2,.6,.25,1)',fill:'forwards'})};
+ const roll=[];while(roll.length<40)roll.push(...mix([...p]));
+ const others=p.filter(x=>x!==s),strip=[...rows,...roll.slice(0,40),pick(others),s,pick(others)];rows=strip.slice(-3);
+ const h=$('r1').firstElementChild.getBoundingClientRect().height;
+ const run=(id,html,n,ms)=>{const e=$(id);e.innerHTML=html;return e.animate([{transform:`translateY(${-h}px)`},{transform:`translateY(${-(n-2)*h-h*.12}px)`,offset:.94},{transform:`translateY(${-(n-2)*h}px)`}],{duration:calm.matches?1:ms,easing:'cubic-bezier(.25,.45,.3,1)',fill:'forwards'})};
  const icons=(from,n)=>{const a=[5,0,1].map(d=>(from+d)%6);for(let i=0;i<n;i++)a.push(Math.random()*6|0);a.push((sym+5)%6,sym,(sym+1)%6);return a};
- const a=icons(syms[0],26),b=icons(syms[1],36);syms=[sym,sym];
+ const a=icons(syms[0],20),b=icons(syms[1],28);syms=[sym,sym];
  const an=[run('r0',a.map(i=>ICON[i]).join(''),a.length,2300),run('r2',b.map(i=>ICON[i]).join(''),b.length,3100),run('r1',strip.map(cell).join(''),strip.length,4400)];
  const done=()=>{if(!busy||!t)return;clearTimeout(t);t=0;rest();an.forEach(x=>x.cancel());S.used.push(s.id);save();
   setTimeout(()=>{busy=false;lock(false);$('song').textContent=s.title;$('who').textContent=s.artist;$('yt').href=url(s);view(true);$('song').focus({preventScroll:true})},calm.matches?0:450)};
