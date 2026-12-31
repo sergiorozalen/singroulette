@@ -20,6 +20,16 @@ C3y6jGCXiUA|Drivers License|Olivia Rodrigo
 J_yZFlbnHxU|Birds of a Feather|Billie Eilish
 zmrme4ulxIY|Time After Time|Cyndi Lauper
 85zr83teaug|A Thousand Years|Christina Perri
+E_eE3qrnkVs|Nothing Compares 2 U|Sinéad O'Connor
+KloyG89mIiA|I Say a Little Prayer|Aretha Franklin
+AKdp2nKlrQU|Big Yellow Taxi|Joni Mitchell
+jtWm8yVNJsQ|You're Still the One|Shania Twain
+VMiQSiWY4xg|Fever|Peggy Lee
+rTLWSaDGrqw|If It Makes You Happy|Sheryl Crow
+sFI93Hh5bw8|Smile|Lily Allen
+n3Ldv0jlekY|Hopelessly Devoted to You|Olivia Newton-John
+bkkkbniDtHA|Beautiful|Christina Aguilera
+sPu9jduC1HI|Because You Loved Me|Celine Dion
 #en f 2
 st-yPBxRVPM|I Wanna Dance with Somebody|Whitney Houston
 -Fg7m1ZqkxI|Girls Just Want to Have Fun|Cyndi Lauper
@@ -43,6 +53,18 @@ u2K-525UPUA|A Thousand Miles|Vanessa Carlton
 OJorUj0JA3w|Oops!... I Did It Again|Britney Spears
 3hc24MkUdhM|Please Please Please|Sabrina Carpenter
 mTW-Ut83PPU|Like a Prayer|Madonna
+YsLbokazHRA|These Boots Are Made for Walkin'|Nancy Sinatra
+tc8_5b3LxQk|Young Hearts Run Free|Candi Staton
+8tWM6wtaNWc|You're So Vain|Carly Simon
+IajFLW824LU|Primadonna|Marina and the Diamonds
+hyB4iyq2tmw|Price Tag|Jessie J
+GZ_ROLrdvPI|Domino|Jessie J
+m3dSO95AALI|All About That Bass|Meghan Trainor
+5B_dHpwfBXE|You Belong with Me|Taylor Swift
+Rbtq0bHlvmU|Look What You Made Me Do|Taylor Swift
+KqrDah9PD_c|thank u, next|Ariana Grande
+xb3oMef3hnc|2002|Anne-Marie
+aUoeErKrMEs|California Gurls|Katy Perry
 #en f 3
 -dLeErrD9Oo|Total Eclipse of the Heart|Bonnie Tyler
 FsUa8P-L2Ag|I Will Survive|Gloria Gaynor
@@ -64,6 +86,17 @@ S78RmvtH79Y|Wrecking Ball|Miley Cyrus
 AqYrOoZpsjg|Before He Cheats|Carrie Underwood
 L409x_gvwm8|good 4 u|Olivia Rodrigo
 ifCAfAzOBJM|Let It Go|Idina Menzel
+ViKR8VG_Iy8|Gloria|Laura Branigan
+F-mCt2cMveQ|Wuthering Heights|Kate Bush
+5j4cWXILFZ4|Think Twice|Celine Dion
+y8aYJiJ0TE0|Woman in Love|Barbra Streisand
+DpBkdRqFkf0|Cabaret|Liza Minnelli
+_ce778S_3iI|Defying Gravity|Wicked
+rSWHCZoX2mE|Girl on Fire|Alicia Keys
+WWJyJGY1T2M|Because of You|Kelly Clarkson
+OA44unnMz2Q|Without You|Mariah Carey
+2BBlwzLws6E|Un-Break My Heart|Toni Braxton
+C02apNNsmeI|Set Fire to the Rain|Adele
 #en m 1
 sPMA1tqWuf4|Perfect|Ed Sheeran
 s2XQ76mFwno|Your Song|Elton John
@@ -82,6 +115,16 @@ MR70Dg0_o1A|Imagine|John Lennon
 nkaOdoxNTB0|What a Wonderful World|Louis Armstrong
 7C8034DlmIM|Stay with Me|Sam Smith
 XWq1hK6XtjU|Riptide|Vance Joy
+9pe4JSIhXg0|My Girl|The Temptations
+P6HD1ssg-dM|Just the Way You Are|Billy Joel
+qgxVkTmX2mQ|Three Little Birds|Bob Marley
+lKpKcp58EB4|I Can See Clearly Now|Johnny Nash
+BOlepFsAFyM|You've Got a Friend|James Taylor
+uFuuuk8jD60|That's Amore|Dean Martin
+_JVRVuzIKaU|Always on My Mind|Willie Nelson
+8vXm-QR3rEM|Kiss from a Rose|Seal
+08SGDHJ2fLY|Tears in Heaven|Eric Clapton
+p8p0z_w0Juk|When You Say Nothing at All|Ronan Keating
 #en m 2
 eXqBhDAlVCc|Billie Jean|Michael Jackson
 G_icpb4-Qog|Faith|George Michael
@@ -98,6 +141,20 @@ u_072m3oWT0|Can't Take My Eyes Off You|Frankie Valli
 yPaHm9w-EEw|Beautiful Things|Benson Boone
 Gart4SIWnX0|Cheerleader|Omi
 1a5SWpp9Wfg|Baby|Justin Bieber
+fod0TRI14nk|Thriller|Michael Jackson
+4ia5KDIXLy4|Superstition|Stevie Wonder
+FYrnYxIE37w|Oh, Pretty Woman|Roy Orbison
+RlFFlVjfCKw|Great Balls of Fire|Jerry Lee Lewis
+IwYZD_8U81U|Burning Love|Elvis Presley
+VjFNscQ0UKI|Footloose|Kenny Loggins
+pRPza2qixv4|You Can Call Me Al|Paul Simon
+sJOesYuZP_A|All Night Long|Lionel Richie
+g5g8oTllVs0|Boombastic|Shaggy
+UokaBzSDIhY|Day-O (The Banana Boat Song)|Harry Belafonte
+2Ts7oWaNCNg|Green Green Grass|George Ezra
+AFdxnmvZwhc|Greased Lightnin'|Grease
+NEg2ISIgMas|You're the First, the Last, My Everything|Barry White
+exPFJVbIz0c|Old Town Road|Lil Nas X
 #en m 3
 srLoAl1mhFw|Sweet Caroline|Neil Diamond
 pGFEj-Dv3-0|Angels|Robbie Williams
@@ -114,6 +171,17 @@ ei-VpgPozgQ|Ring of Fire|Johnny Cash
 2bb67GtsI80|Take Me to Church|Hozier
 uixkkqOQoD0|Hello|Lionel Richie
 -h6zdzLK-hE|Lose Control|Teddy Swims
+Ss6DH9en7OA|(Is This the Way to) Amarillo|Tony Christie
+WnCCTMR4HXc|New York, New York|Frank Sinatra
+yUzq9Q1tPxE|Friends in Low Places|Garth Brooks
+UYWfApIdFjg|Purple Rain|Prince
+eDKMRSbW5P8|Green, Green Grass of Home|Tom Jones
+aVJNIyPCO4o|She's a Lady|Tom Jones
+Z1aZcU3HA10|In the Ghetto|Elvis Presley
+KLmAbSgrsec|Against All Odds|Phil Collins
+xRZnLUAlX2k|Sweet Transvestite|The Rocky Horror Picture Show
+6fNoDBPfuyU|Man in the Mirror|Michael Jackson
+ujGR-v5e00E|Mack the Knife|Bobby Darin
 #en g 1
 _nHT_k9Rswc|Shallow|Lady Gaga & Bradley Cooper
 R_EXyGWI9rU|Wonderwall|Oasis
@@ -132,6 +200,17 @@ dqIzep89HBw|Unchained Melody|The Righteous Brothers
 yYgFs1_BUV0|Endless Love|Lionel Richie & Diana Ross
 3f2X_gIJ_u4|A Million Dreams|The Greatest Showman
 toHUpXZRgTQ|Somebody That I Used to Know|Gotye & Kimbra
+smHN_DoeyX8|How Deep Is Your Love|Bee Gees
+gCuzzJvJrSk|Back for Good|Take That
+Sh9odxiGRgc|Top of the World|The Carpenters
+5IsJtEeFvPs|Here Comes the Sun|The Beatles
+6CYj5wxOkes|The Sound of Silence|Simon & Garfunkel
+rD2G1xU7hgs|More Than Words|Extreme
+i3RHpTe1pq4|Daydream Believer|The Monkees
+500MxDQKQJw|The Drugs Don't Work|The Verve
+p5jEyTbvk30|(I Can't Help) Falling in Love with You|UB40
+tiIoASMAjxM|Half the World Away|Oasis
+CrGJwEQA-1g|I Know Him So Well|Elaine Paige & Barbara Dickson
 #en g 2
 WHayJZ3eMcE|Dancing Queen|ABBA
 1YN5Emwwoss|Mamma Mia|ABBA
@@ -152,6 +231,21 @@ VmXansa3xTg|Hey, Soul Sister|Train
 V9aFf48jLPQ|Dynamite|BTS
 MOEOT4EvfLo|Have You Ever Seen the Rain|Creedence Clearwater Revival
 PqX8aA6w4bM|Sugar|Maroon 5
+GdUQv12UHNc|September|Earth, Wind & Fire
+Ju-8C5IdXUA|Blame It on the Boogie|The Jacksons
+UM35RWiUs3k|I Want You Back|The Jackson 5
+MV1vh7L8L4c|Karma Chameleon|Culture Club
+OBIHNRtZeW8|Sweet Dreams (Are Made of This)|Eurythmics
+WGbHRHRYo20|Tainted Love|Soft Cell
+0XC39zKT_Dk|Ain't No Mountain High Enough|Marvin Gaye & Tammi Terrell
+RhQlrJMZhf0|I'm a Believer|Smash Mouth
+tFm1Xt7gU0k|Twist and Shout|The Beatles
+BxI7sCbIzfc|Manic Monday|The Bangles
+d0lqH0-bH7s|Happy Together|The Turtles
+AI65ggHW2vM|You Can't Stop the Beat|Hairspray
+ccmfH8Pjtk4|Sugar, Sugar|The Archies
+ZsDfFDNqzcI|Crazy Little Thing Called Love|Queen
+LObMrW82eJM|You to Me Are Everything|The Real Thing
 #en g 3
 9Lxm0iSnKNc|Bohemian Rhapsody|Queen
 Ep6G3P2v5ZA|Livin' on a Prayer|Bon Jovi
@@ -179,6 +273,20 @@ y_IIuMX0rHA|I Want to Break Free|Queen
 enmHYsoCMkQ|Hey Jude|The Beatles
 p1r1DHgYm9Y|I Want to Know What Love Is|Foreigner
 zAbT9dr1R30|Alone|Heart
+CO1esjLpgf8|Africa|Toto
+YHlH8wMktso|Gold|Spandau Ballet
+i4Hmo1OEbN8|You'll Never Walk Alone|Gerry & The Pacemakers
+mPkedetABCg|(I Can't Get No) Satisfaction|The Rolling Stones
+FKGwe5tf_H4|Bitter Sweet Symphony|The Verve
+tcuP-GHt5U0|Hakuna Matata|The Lion King
+rip-TSrH5aw|Human|The Killers
+T8Pyx8rQFLU|It's a Sin|Pet Shop Boys
+5wf9EWeogrY|I'll Make a Man Out of You|Mulan
+GQ5-YiMOru4|Tribute|Tenacious D
+x1hNO7Z8iWc|She's Electric|Oasis
+NQ7k19pDRIw|Bridge Over Troubled Water|Simon & Garfunkel
+RBgimRYxorE|Always|Bon Jovi
+r8BdFXaYE8s|Boulevard of Broken Dreams|Green Day
 #es f 1
 FV8nes2mEUQ|Antología|Shakira
 OgKjV4PeKOc|Inevitable|Shakira
@@ -192,6 +300,11 @@ nEmb3Q-ZiRE|Amor eterno|Rocío Dúrcal
 i5TkpIBJh0M|Piensa en mí|Luz Casal
 6kCprDlnxuE|6 de febrero|Aitana
 FCCK1gpiqY0|Con la miel en los labios|Aitana
+UNk-Y0Ib-7g|Hasta la raíz|Natalia Lafourcade
+oiRnyx8uy2E|Frente a frente|Jeanette
+vsvBtgTraAk|Sólo le pido a Dios|Ana Belén
+Xpc6Z6UwgLY|Quién como tú|Ana Gabriel
+zvqyDv7_BhE|Dime|Beth
 #es f 2
 i7c3PQuRx6A|Fiesta|Raffaella Carrà
 -KAYakBQ10o|Hay que venir al sur|Raffaella Carrà
@@ -214,6 +327,12 @@ RbJe6mcqIPo|Si antes te hubiera conocido|Karol G
 4kktZtZDjQo|Las solteras|Lola Indigo
 4O6XWHefvTQ|Esa diva|Melody
 wN7IA4HFiBs|El baúl de los recuerdos|Karina
+JpcWs3xoFbY|Superestrella|Aitana
+IueLMuJqH14|A quién le importa|Thalía
+tI4Go4Jq7kc|Equivocada|Thalía
+YFm0ASYFG_Q|El chico del apartamento 512|Selena
+1AABSkMq0xo|La, la, la|Massiel
+n_6JhjTYTK8|Yo solo quiero amor|Rigoberta Bandini
 #es f 3
 V0n0X19EMlI|Como yo te amo|Rocío Jurado
 YvRdy0wckcs|Se nos rompió el amor|Rocío Jurado
@@ -226,6 +345,10 @@ IZqPoMyP3SI|Sobreviviré|Mónica Naranjo
 kjmvbueJSEo|Un año de amor|Luz Casal
 Dt1iQVG7Ftc|Pena, penita, pena|Lola Flores
 T4koClaucAk|Potra salvaje|Isabel Aaiún
+7tYgjnV2EoU|Ese hombre no se toca|Rocío Banquells
+4fZ8S6DAG14|Loca|Luz Casal
+9yvN3s_pQwc|La loca|María Conchita Alonso
+3HmQDdyS8Is|Tu falta de querer|Mon Laferte
 #es m 1
 61RIAnruNOk|Corazón partío|Alejandro Sanz
 9x-Xx_uXQyI|A Dios le pido|Juanes
@@ -239,6 +362,10 @@ s3OEsd-I_r8|Solamente tú|Pablo Alborán
 TujUVB7ZbwA|Mi historia entre tus dedos|Gianluca Grignani
 MwzA1iZGa7Q|Dejaría todo|Chayanne
 LDX_ifhICYk|Si no estás|Íñigo Quintero
+rcAdiZS64TI|A gritos de esperanza|Álex Ubago
+8v3UgJLjbLo|Azul|Cristian Castro
+i3sEis7luUA|Un siglo sin ti|Chayanne
+0Ocjrgws_iY|Historia de taxi|Ricardo Arjona
 #es m 2
 2k5IVqw5-X8|Bailando|Enrique Iglesias
 hVW2G5CzrrI|Despacito|Luis Fonsi
@@ -259,6 +386,16 @@ QNZkxrcwQAE|La bachata|Manuel Turizo
 MZwDVO_18Ig|Felices los 4|Maluma
 _6aFdf3vCVA|Ay, ay, ay|David Bisbal
 JurFKjXeWZQ|Buenos Aires|Luis Fonsi
+uRjwvXZlS94|Hawái|Maluma
+g7g_SA7_nbs|El perdón|Enrique Iglesias & Nicky Jam
+chQs4XGUkXg|Limbo|Daddy Yankee
+uQTsVtxoEgw|DtMF|Bad Bunny
+G_dDCEhHlrk|Esa chica es mía|Sergio Dalma
+BjAd4L8zIqU|El baile del perrito|Wilfrido Vargas
+OO0z29bxsI0|El Noa Noa|Juan Gabriel
+ad2ly10ORJ0|El tiburón|Henry Méndez
+MjSv5_R39Sc|Pobre diabla|Don Omar
+lKBRWm0z82s|Mariposa tecknicolor|Fito Páez
 #es m 3
 sIH-BX56mcY|Mi gran noche|Raphael
 jJEY7aSRzoE|Escándalo|Raphael
@@ -276,6 +413,12 @@ KtSydPBrAZE|Búscate un hombre que te quiera|El Arrebato
 QfQv2w5lcwc|A mi manera|My Way in Spanish
 U_PjYN9lRIk|Mujeres y vino|Manolo Escobar
 rVgVKpDisOg|Color esperanza|Diego Torres
+H9r1qFCce8s|Hasta que te conocí|Juan Gabriel
+7IEYN5Ytwos|Digan lo que digan|Raphael
+znJKmAXcGxQ|Balada triste de trompeta|Raphael
+rHE_Y4m4cHA|La ley del monte|Vicente Fernández
+tnLVoYuAc58|Acá entre nos|Vicente Fernández
+KmjWEbD8Has|Un sorbito de champagne|Juan Pardo
 #es g 1
 v1f9nZMlco0|Rosas|La Oreja de Van Gogh
 JKRpNZuNOao|Jueves|La Oreja de Van Gogh
@@ -292,6 +435,12 @@ dLO5e7fepKk|Vivo por ella|Andrea Bocelli & Marta Sánchez
 EL9SRPfn8oM|La playa|La Oreja de Van Gogh
 RlbnJAvuFYA|Moriría por vos|Amaral
 NDotOYeUWFI|El secreto de las tortugas|Maldita Nerea
+LcWC_Noslfk|Lady Madrid|Pereza
+UHlByeBIlIs|Todo|Pereza
+nXl25GyKybU|Cuídate|La Oreja de Van Gogh
+XbgGxAwd_oE|Algo más|La 5ª Estación
+S1R0zXTULPk|Cuéntame|Fórmula V
+gmPFRmvvX4M|Que lloro|Sin Bandera
 #es g 2
 PoEKHZ_pSu4|Aserejé|Las Ketchup
 p4gAiilP1H4|Me colé en una fiesta|Mecano
@@ -313,6 +462,17 @@ rd_57HN-CSU|Cómo te atreves|Morat
 8XUqej6sg-Q|La bamba|Los Lobos
 HpFrFLZM1Hc|Oye mi amor|Maná
 kzn0Abzpl80|Akureyri|Aitana & Sebastián Yatra
+k7m-h9gtiFc|Dime que me quieres|Tequila
+HpYvqaOwVus|La reina del pop|La Oreja de Van Gogh
+wzOwXPQ5ToI|La gozadera|Gente de Zona & Marc Anthony
+EBPBrZCEtKY|La guitarra|Los Auténticos Decadentes
+WnXZdAtDqO8|La pachanga|Vilma Palma e Vampiros
+Kxl81piQMoE|Quiero tener tu presencia|Seguridad Social
+y8-1ms0ypQs|El fin del mundo|La La Love You
+3EfVno9D1X8|Dile al amor|Aventura
+qe-T52N2b2A|Mil calles llevan hacia ti|La Guardia
+ywwOky49dtE|Estoy enamorado|Wisin & Yandel
+T3YcsmsYyGk|Mescalina|Los Rebeldes
 #es g 3
 LsWYt2vDBJA|Devuélveme a mi chica|Hombres G
 rzt4Y430w2k|Macarena|Los del Río
@@ -329,4 +489,12 @@ w_fNa783Smo|Resistiré|Dúo Dinámico
 5PXVycKX-3w|Olvídame y pega la vuelta|Pimpinela
 -1iEOi59cvI|Amigos para siempre|Los Manolos
 zwTs5c_BJ4E|Que te quería|La 5ª Estación
+f3F5xx7jbiM|Fiesta pagana|Mägo de Oz
+2aVCkwpe6Ws|So payaso|Extremoduro
+Bzc7beXfrIY|Jesucristo García|Extremoduro
+AldMGf9IWY4|Nada que perder|Pignoise
+uNwx43cxnHs|Ingrata|Café Tacvba
+vVuPNXR2h6g|Bicho raro|Estopa
+6eY-gvmp45Y|Incendio|Estopa
+Mh7y5xiqyBU|Que no quede huella|Bronco
 `;
