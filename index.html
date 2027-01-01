@@ -78,8 +78,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-item
 #panel{padding:0}
 }
 @media(prefers-reduced-motion:reduce){#arm{transition:none}}
+#brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 </style></head><body>
-<div class="bar"><div>Iramala Games</div><div class="lang" id="ui" role="group"><button type="button" lang="en">English</button><button type="button" lang="es">Español</button></div></div>
+<div class="bar"><a id="brand" href="https://iramala.com/">Iramala Games</a><div class="lang" id="ui" role="group"><button type="button" lang="en">English</button><button type="button" lang="es">Español</button></div></div>
 <main>
 <div id="stage"><div id="box"><h1>SingRoulette</h1>
 <div id="win" aria-hidden="true"><div class="reel"><div class="strip" id="r0"></div></div><div class="reel"><div class="strip" id="r1"></div></div><div class="reel"><div class="strip" id="r2"></div></div></div>
@@ -169,7 +170,7 @@ function spin(){
   setTimeout(()=>{busy=false;lock(false);$('song').textContent=s.title;$('who').textContent=s.artist;now=s;aim($('yt'),s);view(true);$('song').focus({preventScroll:true})},calm.matches?0:450)};
  let late=setTimeout(done,5000);an[2].onfinish=done}
 function words(){
- document.documentElement.lang=S.ui;document.querySelector('meta[name=description]').content=t.desc;
+ document.documentElement.lang=S.ui;document.querySelector('meta[name=description]').content=t.desc;$('brand').href='https://iramala.com/'+(S.ui==='es'?'?lang=es':'');
  $('ui').ariaLabel=t.ui;for(const b of $('ui').children)b.ariaPressed=String(b.lang===S.ui);$('lever').ariaLabel=t.lever;
  for(const e of document.querySelectorAll('[data-t1]'))e.textContent=t[e.dataset.t1];
  for(const k in OPT)$(k).innerHTML=OPT[k].map((v,i)=>`<label><input type="radio" name="${k}" id="${k}-${v||'any'}" value="${v}"${S[k]===v?' checked':''}><span>${t.opt[k][i]}</span></label>`).join('');
