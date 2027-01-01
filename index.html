@@ -11,7 +11,9 @@
 <link rel="stylesheet" href="ink.css">
 <style>
 body{font-size:17px;line-height:1.45}
-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 18px 0;font-weight:700;position:relative;z-index:1}
+.lang{display:flex;gap:4px}.lang button{width:auto;min-height:44px;padding:6px 10px;font-size:16px;border:0;font-weight:500;background:none}.lang [aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:4px;text-underline-offset:5px}
+main{min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow-x:clip}
 #stage{--h:78px;position:relative;padding:16px 54px 12px 18px;flex:none}
 #stage>svg{position:absolute;overflow:visible;pointer-events:none}
 #b1{width:230px;left:-60px;top:-60px}#b2{width:150px;right:-30px;bottom:-40px}
@@ -41,6 +43,7 @@ legend{padding:0 0 5px;font-weight:700}
 .row span{display:grid;place-items:center;min-height:44px;padding:4px 8px;border:2px solid var(--blue);border-radius:3px;font-weight:700;font-size:16px;line-height:1.15;text-align:center;background:var(--paper)}
 .row input:checked+span{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--pink)}
 .row input:focus-visible+span{outline:4px solid var(--pink);outline-offset:3px}
+#mood:lang(es){flex-wrap:wrap}#mood:lang(es) label{flex-basis:40%}
 #say{margin:10px 0 0;font:400 25px/1 var(--hand);color:var(--blue)}
 button,.go{display:grid;place-items:center;width:100%;min-height:54px;padding:8px 16px;text-decoration:none;text-align:center}
 #spin,.go{background:var(--blue);border:3px solid var(--blue);border-radius:3px;color:#fff;font:400 23px/1.1 var(--slab);min-height:64px;box-shadow:5px 5px 0 var(--pink)}
@@ -75,23 +78,25 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-item
 #panel{padding:0}
 }
 @media(prefers-reduced-motion:reduce){#arm{transition:none}}
-</style></head><body><main>
+</style></head><body>
+<div class="bar"><div>Iramala Games</div><div class="lang" id="ui" role="group"><button type="button" lang="en">English</button><button type="button" lang="es">Español</button></div></div>
+<main>
 <div id="stage"><div id="box"><h1>SingRoulette</h1>
 <div id="win" aria-hidden="true"><div class="reel"><div class="strip" id="r0"></div></div><div class="reel"><div class="strip" id="r1"></div></div><div class="reel"><div class="strip" id="r2"></div></div></div>
-<button id="lever" type="button" aria-label="Pull the lever"><svg viewBox="0 0 44 150"><rect x="0" y="84" width="20" height="44" rx="6" fill="#1a1f4d"/><g id="arm"><path d="M14 104V24" stroke="#1a1f4d" stroke-width="9" stroke-linecap="round"/><circle cx="17" cy="23" r="16" fill="#ff4f7b"/><circle cx="14" cy="20" r="16" fill="none" stroke="#1f49d8" stroke-width="4"/></g></svg></button>
+<button id="lever" type="button"><svg viewBox="0 0 44 150"><rect x="0" y="84" width="20" height="44" rx="6" fill="#1a1f4d"/><g id="arm"><path d="M14 104V24" stroke="#1a1f4d" stroke-width="9" stroke-linecap="round"/><circle cx="17" cy="23" r="16" fill="#ff4f7b"/><circle cx="14" cy="20" r="16" fill="none" stroke="#1f49d8" stroke-width="4"/></g></svg></button>
 </div></div>
 <section id="panel">
 <form id="set">
-<fieldset><legend>Who’s singing?</legend><div class="row" id="voice"></div></fieldset>
-<fieldset><legend>In which language?</legend><div class="row" id="lang"></div></fieldset>
-<fieldset><legend>How’s the night going?</legend><div class="row" id="mood"></div><p id="say"></p></fieldset>
-<button id="spin">Spin</button>
+<fieldset><legend data-t1="voice"></legend><div class="row" id="voice"></div></fieldset>
+<fieldset><legend data-t1="lang"></legend><div class="row" id="lang"></div></fieldset>
+<fieldset><legend data-t1="mood"></legend><div class="row" id="mood"></div><p id="say"></p></fieldset>
+<button id="spin" data-t1="spin"></button>
 </form>
 <div id="res" hidden>
 <h2 tabindex="-1" id="song"></h2><p id="who"></p>
-<a class="go" id="yt" target="_blank" rel="noopener">Sing it on YouTube</a>
+<a class="go" id="yt" target="_blank" rel="noopener" data-t1="sing"></a>
 <button class="app" hidden></button>
-<button id="again">Spin again</button><button id="change">Change singer or mood</button>
+<button id="again" data-t1="again"></button><button id="change" data-t1="change"></button>
 </div>
 </section>
 </main>
@@ -104,10 +109,26 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-item
 const $=i=>document.getElementById(i),KEY='singroulette-1';
 let grp;const all=[];
 for(const l of SONGS.trim().split('\n')){if(l.startsWith('#')){grp=l.slice(1).split(' ');continue}const[id,title,artist]=l.split('|');if(artist)all.push({id,title,artist,lang:grp[0],voice:grp[1],mood:grp[2]})}
-const OPT={voice:[['f','A woman'],['m','A man'],['g','A group'],['','Anyone']],lang:[['en','English'],['es','Spanish'],['','Either']],mood:[['1','Still sober'],['2','Tipsy'],['3','Drunk'],['','Any']]};
-const SAY={1:'Gentle ones you can sing properly.',2:'Songs that get people dancing.',3:'Big choruses. Shouting counts.','':'Anything could come up.'};
-let S={voice:'',lang:'en',mood:'',used:[]};
-try{const o=JSON.parse(localStorage[KEY]);for(const k in OPT)if(OPT[k].some(x=>x[0]===o[k]))S[k]=o[k];if(Array.isArray(o.used))S.used=o.used;S.web=!!o.web}catch(e){}
+// Every word on the page, in both languages. opt: the answers, in the order of OPT.
+const OPT={voice:['f','m','g',''],lang:['en','es',''],mood:['1','2','3','']};
+const T={
+en:{desc:'Karaoke roulette. Say who is singing and how the night is going, pull the lever, and sing whatever comes up.',ui:'Language',lever:'Pull the lever',
+ voice:'Who’s singing?',lang:'In which language?',mood:'How’s the night going?',
+ opt:{voice:['A woman','A man','A group','Anyone'],lang:['English','Spanish','Either'],mood:['Still sober','Tipsy','Drunk','Any']},
+ say:{1:'Gentle ones you can sing properly.',2:'Songs that get people dancing.',3:'Big choruses. Shouting counts.','':'Anything could come up.'},
+ spin:'Spin',spinning:'Spinning…',sing:'Sing it on YouTube',again:'Spin again',change:'Change singer or mood',
+ sum:n=>`Pick one yourself (${n} songs)`,app:'Open songs in the YouTube app',web:'No YouTube app? Use the browser'},
+es:{desc:'Karaoke al azar. Di quién canta y cómo va la noche, tira de la palanca y canta lo que salga.',ui:'Idioma',lever:'Tirar de la palanca',
+ voice:'¿Quién canta?',lang:'¿En qué idioma?',mood:'¿Cómo va la noche?',
+ opt:{voice:['Ella','Él','Un grupo','Quien sea'],lang:['Inglés','Español','Me da igual'],mood:['Sobrios','Achispados','Borrachos','A saber']},
+ say:{1:'Tranquilas, para cantarlas bien.',2:'De las que sacan a bailar.',3:'Estribillos enormes. Gritar también vale.','':'Puede salir cualquier cosa.'},
+ spin:'Girar',spinning:'Girando…',sing:'Cántala en YouTube',again:'Girar otra vez',change:'Cambiar de cantante o de ánimo',
+ sum:n=>`Elige tú la canción (hay ${n})`,app:'Abrir las canciones en la app de YouTube',web:'¿No tienes la app de YouTube? Usa el navegador'}};
+let S={voice:'',lang:'en',mood:'',used:[],ui:'en',auto:true},t;
+try{const o=JSON.parse(localStorage[KEY]);for(const k in OPT)if(OPT[k].includes(o[k]))S[k]=o[k];S.ui=o.ui;S.auto=!!o.auto;if(Array.isArray(o.used))S.used=o.used;S.web=!!o.web}catch(e){}
+// A link with ?lang=es opens the page in Spanish. Until someone picks the language of the songs, it goes with the page: English for English, both for Spanish.
+const setUi=l=>{S.ui=l;t=T[l];if(S.auto)S.lang=l==='es'?'':'en'};
+const asked=new URLSearchParams(location.search).get('lang');setUi(T[asked]?asked:T[S.ui]?S.ui:'en');
 const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch(e){}};
 const web=s=>'https://www.youtube.com/watch?v='+s.id;
 // On phones the links open the YouTube app. Android goes to the browser by itself when the app is missing. An iPhone can't, so it gets a switch.
@@ -129,13 +150,13 @@ const cell=s=>`<div><b>${esc(s.title)}</b></div>`;
 // A strip starts one row above the line. Its last-but-one row is the one that lands on it.
 function rest(){for(const[i,k]of[[0,0],[2,1]])$('r'+i).innerHTML=[5,0,1].map(d=>ICON[(syms[k]+d)%6]).join('');$('r1').innerHTML=rows.map(cell).join('');for(const i of[0,1,2])$('r'+i).style.transform='translateY(calc(var(--h)*-1))'}
 function load(){const p=pool();rows=[pick(p),pick(p),pick(p)];for(let i=0;i<20&&new Set(rows).size<3;i++)rows=[pick(p),pick(p),pick(p)];rest()}
-function lists(){const p=pool().sort((a,b)=>a.title.replace(/^\W+/,'').localeCompare(b.title.replace(/^\W+/,'')));$('sum').textContent=`Pick one yourself (${p.length} songs)`;$('list').innerHTML=p.map(s=>`<li><a data-id="${s.id}" rel="noopener"><b>${esc(s.title)}</b>${esc(s.artist)}</a></li>`).join('');for(const a of $('list').querySelectorAll('a'))aim(a,{id:a.dataset.id})}
+function lists(){const p=pool().sort((a,b)=>a.title.replace(/^\W+/,'').localeCompare(b.title.replace(/^\W+/,'')));$('sum').textContent=t.sum(p.length);$('list').innerHTML=p.map(s=>`<li><a data-id="${s.id}" rel="noopener"><b>${esc(s.title)}</b>${esc(s.artist)}</a></li>`).join('');for(const a of $('list').querySelectorAll('a'))aim(a,{id:a.dataset.id})}
 function view(res){$('res').hidden=!res;$('set').hidden=res}
 function spin(){
  if(busy)return;busy=true;view(false);window.IRAMALA?.count?.('start');
  const p=pool();let ok=p.filter(s=>!S.used.includes(s.id));
  if(!ok.length){const ids=p.map(s=>s.id);S.used=S.used.filter(i=>!ids.includes(i));ok=p}
- const s=pick(ok),sym=Math.random()*6|0,lock=on=>{for(const e of document.querySelectorAll('#set input,#spin,#lever'))e.disabled=on;$('spin').textContent=on?'Spinning…':'Spin'};
+ const s=pick(ok),sym=Math.random()*6|0,lock=on=>{for(const e of document.querySelectorAll('#set input,#spin,#lever,#ui button'))e.disabled=on;$('spin').textContent=on?t.spinning:t.spin};
  lock(true);$('box').classList.add('down');setTimeout(()=>$('box').classList.remove('down'),420);
  const roll=[];while(roll.length<40)roll.push(...mix([...p]));
  const others=p.filter(x=>x!==s),strip=[...rows,...roll.slice(0,40),pick(others),s,pick(others)];rows=strip.slice(-3);
@@ -144,18 +165,24 @@ function spin(){
  const icons=(from,n)=>{const a=[5,0,1].map(d=>(from+d)%6);for(let i=0;i<n;i++)a.push(Math.random()*6|0);a.push((sym+5)%6,sym,(sym+1)%6);return a};
  const a=icons(syms[0],20),b=icons(syms[1],28);syms=[sym,sym];
  const an=[run('r0',a.map(i=>ICON[i]).join(''),a.length,2300),run('r2',b.map(i=>ICON[i]).join(''),b.length,3100),run('r1',strip.map(cell).join(''),strip.length,4400)];
- const done=()=>{if(!busy||!t)return;clearTimeout(t);t=0;rest();an.forEach(x=>x.cancel());S.used.push(s.id);save();
+ const done=()=>{if(!busy||!late)return;clearTimeout(late);late=0;rest();an.forEach(x=>x.cancel());S.used.push(s.id);save();
   setTimeout(()=>{busy=false;lock(false);$('song').textContent=s.title;$('who').textContent=s.artist;now=s;aim($('yt'),s);view(true);$('song').focus({preventScroll:true})},calm.matches?0:450)};
- let t=setTimeout(done,5000);an[2].onfinish=done}
-for(const k in OPT)$(k).innerHTML=OPT[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v||'any'}" value="${v}"${S[k]===v?' checked':''}><span>${t}</span></label>`).join('');
-const fresh=()=>{$('say').textContent=SAY[S.mood];load();lists()};
-$('set').addEventListener('change',e=>{S[e.target.name]=e.target.value;save();fresh()});
+ let late=setTimeout(done,5000);an[2].onfinish=done}
+function words(){
+ document.documentElement.lang=S.ui;document.querySelector('meta[name=description]').content=t.desc;
+ $('ui').ariaLabel=t.ui;for(const b of $('ui').children)b.ariaPressed=String(b.lang===S.ui);$('lever').ariaLabel=t.lever;
+ for(const e of document.querySelectorAll('[data-t1]'))e.textContent=t[e.dataset.t1];
+ for(const k in OPT)$(k).innerHTML=OPT[k].map((v,i)=>`<label><input type="radio" name="${k}" id="${k}-${v||'any'}" value="${v}"${S[k]===v?' checked':''}><span>${t.opt[k][i]}</span></label>`).join('');
+ label();$('say').textContent=t.say[S.mood];lists()}
+const fresh=()=>{$('say').textContent=t.say[S.mood];load();lists()};
+$('set').addEventListener('change',e=>{S[e.target.name]=e.target.value;if(e.target.name==='lang')S.auto=false;save();fresh()});
 $('set').addEventListener('submit',e=>{e.preventDefault();spin()});
 $('again').addEventListener('click',spin);$('lever').addEventListener('click',spin);
 $('change').addEventListener('click',()=>view(false));
 // A song opened counts as a round finished.
 $('yt').addEventListener('click',()=>{window.IRAMALA?.count?.('finish')});
 if(IOS)for(const b of document.querySelectorAll('.app')){b.hidden=false;b.addEventListener('click',()=>{S.web=!S.web;save();label();lists();if(now)aim($('yt'),now)})}
-function label(){for(const b of document.querySelectorAll('.app'))b.textContent=S.web?'Open songs in the YouTube app':'No YouTube app? Use the browser'}
-label();fresh();
+function label(){for(const b of document.querySelectorAll('.app'))b.textContent=S.web?t.app:t.web}
+for(const b of $('ui').children)b.addEventListener('click',()=>{if(b.lang===S.ui)return;setUi(b.lang);history.replaceState(null,'',location.pathname);save();words();load()});
+words();load();
 }</script></body></html>
