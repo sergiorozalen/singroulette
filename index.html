@@ -132,7 +132,7 @@ function load(){const p=pool();rows=[pick(p),pick(p),pick(p)];for(let i=0;i<20&&
 function lists(){const p=pool().sort((a,b)=>a.title.replace(/^\W+/,'').localeCompare(b.title.replace(/^\W+/,'')));$('sum').textContent=`Pick one yourself (${p.length} songs)`;$('list').innerHTML=p.map(s=>`<li><a data-id="${s.id}" rel="noopener"><b>${esc(s.title)}</b>${esc(s.artist)}</a></li>`).join('');for(const a of $('list').querySelectorAll('a'))aim(a,{id:a.dataset.id})}
 function view(res){$('res').hidden=!res;$('set').hidden=res}
 function spin(){
- if(busy)return;busy=true;view(false);
+ if(busy)return;busy=true;view(false);window.IRAMALA?.count?.('start');
  const p=pool();let ok=p.filter(s=>!S.used.includes(s.id));
  if(!ok.length){const ids=p.map(s=>s.id);S.used=S.used.filter(i=>!ids.includes(i));ok=p}
  const s=pick(ok),sym=Math.random()*6|0,lock=on=>{for(const e of document.querySelectorAll('#set input,#spin,#lever'))e.disabled=on;$('spin').textContent=on?'Spinning…':'Spin'};
@@ -153,6 +153,8 @@ $('set').addEventListener('change',e=>{S[e.target.name]=e.target.value;save();fr
 $('set').addEventListener('submit',e=>{e.preventDefault();spin()});
 $('again').addEventListener('click',spin);$('lever').addEventListener('click',spin);
 $('change').addEventListener('click',()=>view(false));
+// A song opened counts as a round finished.
+$('yt').addEventListener('click',()=>{window.IRAMALA?.count?.('finish')});
 if(IOS)for(const b of document.querySelectorAll('.app')){b.hidden=false;b.addEventListener('click',()=>{S.web=!S.web;save();label();lists();if(now)aim($('yt'),now)})}
 function label(){for(const b of document.querySelectorAll('.app'))b.textContent=S.web?'Open songs in the YouTube app':'No YouTube app? Use the browser'}
 label();fresh();
